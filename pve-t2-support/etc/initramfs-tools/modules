@@ -1,0 +1,8 @@
+# Ensure these are present at early boot
+apple-bce
+apple-ib-tb
+hid-apple
+brcmfmac
+btusb
+i915
+amdgpu

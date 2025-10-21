@@ -1,0 +1,46 @@
+#!/bin/sh
+set -e
+
+# Ensure non-free-firmware is enabled (Debian 12+)
+if grep -q 'bookworm' /etc/os-release 2>/dev/null; then
+  if ! grep -rqs '^deb .* non-free-firmware' /etc/apt/sources.list /etc/apt/sources.list.d/*.list 2>/dev/null; then
+    echo "Enabling non-free-firmware component for Debian 12 (bookworm)."
+    sed -i 's/ main$/ main non-free-firmware contrib/; s/ main / main non-free-firmware contrib /' /etc/apt/sources.list || true
+    apt-get update || true
+  fi
+fi
+
+# Add modules to initramfs for early keyboard/trackpad + wifi + bt
+MODS="/etc/initramfs-tools/modules"
+ensure_line() {
+  f="$1"; shift
+  line="$*"
+  grep -qsF "$line" "$f" || echo "$line" >> "$f"
+}
+touch "$MODS"
+ensure_line "$MODS" "apple-bce"
+ensure_line "$MODS" "apple-ib-tb"
+ensure_line "$MODS" "hid-apple"
+ensure_line "$MODS" "brcmfmac"
+ensure_line "$MODS" "btusb"
+ensure_line "$MODS" "i915"
+ensure_line "$MODS" "amdgpu"
+
+# Console readability
+GRUB=/etc/default/grub
+if [ -f "$GRUB" ]; then
+  sed -i 's/^#\?GRUB_GFXMODE=.*/GRUB_GFXMODE=1920x1200x32/; s/^#\?GRUB_GFXPAYLOAD_LINUX=.*/GRUB_GFXPAYLOAD_LINUX=keep/' "$GRUB" || true
+fi
+
+# hid_apple: function keys, etc.
+CONF=/etc/modprobe.d/t2.conf
+touch "$CONF"
+grep -qs '^options hid_apple fnmode=' "$CONF" || echo 'options hid_apple fnmode=2' >> "$CONF"
+
+# Rebuild initramfs and update grub
+update-initramfs -u || true
+if command -v update-grub >/dev/null 2>&1; then
+  update-grub || true
+fi
+
+exit 0

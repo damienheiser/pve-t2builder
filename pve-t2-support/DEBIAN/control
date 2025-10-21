@@ -1,0 +1,9 @@
+Package: pve-t2-support
+Version: 1.0.0
+Section: admin
+Priority: optional
+Architecture: all
+Depends: initramfs-tools, console-setup, grub-pc | grub-efi-amd64
+Maintainer: pve-t2builder
+Description: Quality-of-life config for PVE on Apple T2 Macs
+ Installs module load order, initramfs additions, and GRUB defaults for readable console.
