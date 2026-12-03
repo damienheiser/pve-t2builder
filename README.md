@@ -1,3 +1,5 @@
+<img src="assets/logo.svg" alt="" width="88" height="88">
+
 # pve-t2builder
 
 Build and package a **Proxmox VE kernel patched for Apple T2** (2018–2020 Intel MacBook Pro/iMac Pro/Mac mini) using the [`t2linux`](https://github.com/t2linux) patchset. This repo also:

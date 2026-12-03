@@ -1,0 +1,10 @@
+remote_theme: arf-io/pages-theme
+plugins:
+  - jekyll-remote-theme
+title: "Proxmox for T2 Macs"
+description: "Builds a Proxmox VE kernel with Apple T2 patches for 2018 to 2020 Intel Macs, plus a support package and an optional installer ISO."
+exclude:
+  - "Makefile"
+  - "pve-t2-support"
+  - "scripts"
+  - "tests"
